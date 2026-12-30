@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2027 정책자금·소상공인 지원 3클릭 자가진단기 | 투자엔시드</title>
+<style>
+  :root{--navy:#0f172a;--blue:#1d4ed8;--blue-d:#1e3a8a;--soft:#eff6ff;--red:#dc2626;--green:#059669;--bg:#f8fafc;--card:#fff;--line:#e2e8f0;--txt:#0f172a;--sub:#475569}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Malgun Gothic','Apple SD Gothic Neo',sans-serif;background:var(--bg);color:var(--txt);line-height:1.6;padding:18px 14px 48px}
+  .wrap{max-width:680px;margin:0 auto}
+  .hero{background:linear-gradient(135deg,#0f172a 0%,#1d4ed8 120%);color:#fff;padding:28px 24px;border-radius:18px;margin-bottom:18px;box-shadow:0 10px 26px rgba(29,78,216,0.20)}
+  .badge{display:inline-block;background:rgba(255,255,255,0.16);color:#bfdbfe;font-size:12px;font-weight:800;padding:5px 12px;border-radius:999px;margin-bottom:10px}
+  h1{font-size:23px;font-weight:900;line-height:1.32;margin-bottom:8px}
+  .hero p{font-size:13.5px;color:#dbeafe}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 20px;margin-bottom:16px;box-shadow:0 3px 12px rgba(15,23,42,0.04)}
+  .sec-title{font-size:15px;font-weight:800;color:var(--navy);margin-bottom:10px}
+  .opt-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:16px}
+  .opt-btn{border:2px solid var(--line);background:#fff;border-radius:11px;padding:11px 10px;cursor:pointer;font-size:13.5px;font-weight:700;color:var(--navy);text-align:left;transition:.15s}
+  .opt-btn.active{border-color:var(--blue);background:var(--soft);color:var(--blue-d)}
+  .fund-item{border:1px solid var(--line);border-left:5px solid var(--blue);border-radius:12px;padding:14px 16px;margin-bottom:10px;background:#fff}
+  .fund-item.warn{border-left-color:var(--red);background:#fef2f2}
+  .f-name{font-size:15.5px;font-weight:900;color:var(--navy)}
+  .f-meta{font-size:12.5px;color:var(--blue-d);font-weight:800;margin:3px 0 6px}
+  .f-desc{font-size:13px;color:#334155}
+  .chk{background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:13px;color:#334155;margin-top:12px}
+  .chk li{margin:5px 0 5px 18px}
+  .cta-box{background:var(--soft);border:2px solid #bfdbfe;border-radius:16px;padding:22px 18px;text-align:center;margin-top:18px}
+  .cta-btn{display:inline-block;background:linear-gradient(135deg,var(--blue),var(--blue-d));color:#fff;text-decoration:none;font-weight:900;font-size:15.5px;padding:14px 26px;border-radius:999px;box-shadow:0 8px 18px rgba(29,78,216,0.28);margin-top:10px}
+  .kakao-btn{display:inline-block;background:#fee500;color:#191919;text-decoration:none;font-weight:800;font-size:13.5px;padding:10px 20px;border-radius:999px;margin-top:10px}
+  .footer{font-size:11.5px;color:#64748b;margin-top:18px;line-height:1.65;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <div class="badge">투자엔시드 · 2027 정책자금 · 재기지원 1분 진단</div>
+    <h1>2027 내 사업에 맞는 정책자금<br>3클릭 자가진단기</h1>
+    <p>업력·업종·우대조건 3가지만 클릭하면 신청 가능한 2027 정책자금·보조금 TOP 추천과 탈락 함정을 바로 확인합니다.</p>
+  </div>
+
+  <div class="card">
+    <div class="sec-title">1️⃣ 사업자 업력</div>
+    <div class="opt-grid" data-k="age">
+      <button class="opt-btn" data-v="pre">예비창업 / 1년 미만</button>
+      <button class="opt-btn active" data-v="early">1년 ~ 3년 미만</button>
+      <button class="opt-btn" data-v="mid">3년 ~ 7년 미만</button>
+      <button class="opt-btn" data-v="mature">7년 이상 (성장·안정기)</button>
+    </div>
+
+    <div class="sec-title">2️⃣ 주 업종</div>
+    <div class="opt-grid" data-k="biz">
+      <button class="opt-btn active" data-v="it">IT · SW · 콘텐츠 · 지식서비스</button>
+      <button class="opt-btn" data-v="mfg">제조업 · 기술기반</button>
+      <button class="opt-btn" data-v="retail">도소매 · 음식 · 일반 소상공인</button>
+      <button class="opt-btn" data-v="excluded">금융·보험(65·66) · 유흥·사행성</button>
+    </div>
+
+    <div class="sec-title">3️⃣ 해당되는 우대·특수 조건</div>
+    <div class="opt-grid" data-k="spec">
+      <button class="opt-btn active" data-v="normal">일반 사업자 (세금체납 없음)</button>
+      <button class="opt-btn" data-v="disabled">장애인기업 / 여성기업 / 청년</button>
+      <button class="opt-btn" data-v="restart">재창업 / 폐업예정 / 희망리턴</button>
+      <button class="opt-btn" data-v="credit">저신용 / 대환대출 필요</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="sec-title">📋 진단 결과 — 신청 가능 2027 정책자금 추천</div>
+    <div id="resList"></div>
+    <div class="chk">
+      <b>⚠️ 신청 전 탈락 함정 3가지 필수 체크</b>
+      <ul>
+        <li>국세·지방세 체납이 1원이라도 있으면 즉시 부결 (홈택스·위택스 완납증명 사전 확인)</li>
+        <li>융자 제외업종(금융·보험업 등)이 주업종이면 탈락 — 적격 업종(예: SW개발 58222 등) 분리·매출 증빙 필수</li>
+        <li>지역별·분기별 예산 소진 시 조기 마감되므로 접수 개시일 1~2주 전 서류 사전 완비 필수</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="cta-box">
+    <div style="font-size:13px;font-weight:800;color:var(--blue-d)">📋 내 사업자 조건 맞춤 2027 정책자금·서류 체크리스트</div>
+    <div style="font-size:13.5px;color:#334155;margin-top:4px">업종코드·매출·신용 상태에 맞춰 <b>실제 승인 가능성이 높은 자금 순서</b>를 정리해 드립니다.</div>
+    <div><a class="cta-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSe69ZFn9w9nMZAr76T32DNeVo0FSFFIUj-k8SEoHl__VERkVw/viewform" target="_blank" rel="noopener">2027 정책자금 무료 1분 진단 신청하기 →</a></div>
+    <div><a class="kakao-btn" href="http://pf.kakao.com/_xgHYpG/chat" target="_blank" rel="noopener">💬 투자엔시드 1:1 카카오채널 문의</a></div>
+  </div>
+
+  <div class="footer">
+    투자엔시드 대표 전정만 · 본 진단기는 공공기관 공고 기준 참고용이며, 불법 성공보수 및 제3자 부당개입을 일절 취급하지 않습니다. 최종 승인 여부와 한도는 소진공·중진공·지역신보 심사에 따릅니다.
+  </div>
+</div>
+
+<script>
+const st = { age: 'early', biz: 'it', spec: 'normal' };
+
+function render() {
+  const box = document.getElementById('resList');
+  if (st.biz === 'excluded') {
+    box.innerHTML = `
+      <div class="fund-item warn">
+        <div class="f-name">🚨 정책자금 융자 제외업종 해당 (금융·보험 65·66 / 사행성 등)</div>
+        <div class="f-meta">직접 융자 신청 불가 · 업종 구조 점검 필요</div>
+        <div class="f-desc">소진공·중진공 정책자금은 금융·보험업 등 제외업종에 대해 원칙적으로 지원을 제한합니다. 적격 업종(예: SW개발·경영컨설팅·전자상거래 등)으로 별도 사업 운영 및 실매출 증빙이 가능한지 먼저 점검하셔야 합니다.</div>
+      </div>`;
+    return;
+  }
+
+  const items = [];
+  if (st.spec === 'disabled') {
+    items.push({
+      name: '⭐ 장애인기업지원자금 / 여성·청년 우대 정책자금',
+      meta: '최대 1억 원 · 고정 2.0% 내외 초저금리 (장애인기업확인서 기준)',
+      desc: '장애인기업확인서·여성기업확인서 보유 시 일반 자금 대비 월등히 유리한 금리와 심사 우대를 받을 수 있습니다.'
+    });
+  }
+  if (st.spec === 'restart') {
+    items.push({
+      name: '🔄 2027 희망리턴패키지 (재기사업화 · 경영개선)',
+      meta: '보조금 최대 2,000만 원 내외 + 재창업 자금 연계',
+      desc: '폐업(예정) 소상공인 또는 재창업자가 사업화 자금·멘토링·철거비 지원을 받을 수 있는 대표 재기 프로그램입니다.'
+    });
+  }
+  if (st.spec === 'credit') {
+    items.push({
+      name: '🛡️ 소진공 저신용 소상공인 자금 & 대환대출',
+      meta: '최대 3,000만~5,000만 원 · 고금리 대출 저금리 전환',
+      desc: '신용점수가 낮거나 고금리 사업자 대출 부담이 큰 소상공인을 위한 직접대출·대환 프로그램입니다.'
+    });
+  }
+  if (st.biz === 'it' || st.biz === 'mfg') {
+    items.push({
+      name: '🚀 중진공 창업기반지원자금 / 혁신 소상공인 AI 활용지원',
+      meta: '융자 최대 1~10억(업력 7년 미만) · AI 활용 보조금 최대 4,000만 원',
+      desc: 'SW개발·제조·기술기반 기업은 일반 운전자금 외에 기술성 평가 기반 중진공 자금 및 AI 도입 지원사업을 함께 노릴 수 있습니다.'
+    });
+  }
+  items.push({
+    name: '🏦 소진공 일반경영안정자금 · 지역신보 특례보증',
+    meta: '운전자금 최대 7,000만~1억 원 · 지자체 이차보전(이자 지원) 연계',
+    desc: '가장 기본이 되는 소상공인 정책자금으로, 지역신용보증재단 보증서 + 지자체 이자 지원(1.5~3%p)을 묶으면 실부담 금리가 크게 낮아집니다.'
+  });
+
+  box.innerHTML = items.slice(0, 3).map(it => `
+    <div class="fund-item">
+      <div class="f-name">${it.name}</div>
+      <div class="f-meta">${it.meta}</div>
+      <div class="f-desc">${it.desc}</div>
+    </div>`).join('');
+}
+
+document.querySelectorAll('.opt-grid').forEach(grid => {
+  const k = grid.dataset.k;
+  grid.querySelectorAll('.opt-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      grid.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      st[k] = btn.dataset.v;
+      render();
+    });
+  });
+});
+render();
+</script>
+</body>
+</html>

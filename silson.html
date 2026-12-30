@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>세대별 실손·도수치료 관리급여 10초 계산기 | 삼성화재금융서비스 원주지점</title>
+<style>
+  :root{--navy:#0f2942;--teal:#0f766e;--teal-d:#115e59;--soft:#f0fdfa;--red:#dc2626;--amber:#d97706;--bg:#f8fafc;--card:#ffffff;--line:#e2e8f0;--txt:#0f172a;--sub:#475569}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Malgun Gothic','Apple SD Gothic Neo',sans-serif;background:var(--bg);color:var(--txt);line-height:1.6;padding:18px 14px 48px}
+  .wrap{max-width:680px;margin:0 auto}
+  .hero{background:linear-gradient(135deg,var(--navy) 0%,var(--teal-d) 100%);color:#fff;padding:28px 24px;border-radius:18px;margin-bottom:18px;box-shadow:0 10px 26px rgba(15,41,66,0.18)}
+  .badge{display:inline-block;background:rgba(255,255,255,0.16);color:#99f6e4;font-size:12px;font-weight:800;padding:5px 12px;border-radius:999px;margin-bottom:10px}
+  h1{font-size:23px;font-weight:900;line-height:1.32;margin-bottom:8px}
+  .hero p{font-size:13.5px;color:#cbd5e1}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 20px;margin-bottom:16px;box-shadow:0 3px 12px rgba(15,23,42,0.04)}
+  .sec-title{font-size:15px;font-weight:800;color:var(--navy);margin-bottom:12px;display:flex;align-items:center;gap:8px}
+  .gen-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:16px}
+  @media(max-width:520px){.gen-grid{grid-template-columns:repeat(3,1fr)}}
+  .gen-btn{border:2px solid var(--line);background:#fff;border-radius:12px;padding:10px 6px;cursor:pointer;text-align:center;transition:.15s}
+  .gen-btn .g-num{font-size:15px;font-weight:900;color:var(--navy)}
+  .gen-btn .g-yr{font-size:11px;color:var(--sub);margin-top:2px}
+  .gen-btn.active{border-color:var(--teal);background:var(--soft);box-shadow:0 4px 10px rgba(15,118,110,0.14)}
+  .gen-btn.active .g-num{color:var(--teal-d)}
+  .field{margin-bottom:14px}
+  .field label{display:flex;justify-content:space-between;font-size:13.5px;font-weight:700;color:#334155;margin-bottom:6px}
+  .field label span{color:var(--teal-d);font-weight:900}
+  input[type=range]{width:100%;accent-color:var(--teal);height:6px;cursor:pointer}
+  .num-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+  .kpi-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px}
+  .kpi{background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:14px}
+  .kpi .k-lbl{font-size:12px;color:var(--sub);font-weight:700}
+  .kpi .k-val{font-size:22px;font-weight:900;color:var(--navy);margin-top:4px}
+  .kpi.danger .k-val{color:var(--red)}
+  .kpi.good .k-val{color:var(--teal)}
+  .bar-wrap{margin:12px 0 14px}
+  .bar-track{height:18px;background:#e2e8f0;border-radius:999px;overflow:hidden;display:flex}
+  .bar-ins{background:var(--teal);height:100%;transition:.3s}
+  .bar-me{background:var(--red);height:100%;transition:.3s}
+  .bar-leg{display:flex;justify-content:space-between;font-size:12px;color:var(--sub);margin-top:5px;font-weight:700}
+  .alert{padding:14px 16px;border-radius:12px;font-size:13.5px;line-height:1.65;margin-top:10px}
+  .alert.warn{background:#fffbeb;border:1px solid #fde68a;color:#92400e}
+  .alert.danger{background:#fef2f2;border:1px solid #fecaca;color:#991b1b}
+  .alert.ok{background:var(--soft);border:1px solid #99f6e4;color:#115e59}
+  table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:8px}
+  th,td{border:1px solid var(--line);padding:8px 7px;text-align:center}
+  th{background:#f1f5f9;color:var(--navy);font-weight:800}
+  tr.hl{background:var(--soft);font-weight:800}
+  .cta-box{background:var(--soft);border:2px solid #99f6e4;border-radius:16px;padding:22px 18px;text-align:center;margin-top:18px}
+  .cta-btn{display:inline-block;background:linear-gradient(135deg,var(--teal),var(--teal-d));color:#fff;text-decoration:none;font-weight:900;font-size:15.5px;padding:14px 26px;border-radius:999px;box-shadow:0 8px 18px rgba(15,118,110,0.28);margin-top:10px}
+  .kakao-btn{display:inline-block;background:#fee500;color:#191919;text-decoration:none;font-weight:800;font-size:13.5px;padding:10px 20px;border-radius:999px;margin-top:10px}
+  .footer{font-size:11.5px;color:#64748b;margin-top:18px;line-height:1.65;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <div class="badge">삼성화재금융서비스 원주지점 · 2026~2027 실손 개편 반영</div>
+    <h1>세대별 실손 · 도수치료 관리급여<br>10초 본인부담금 계산기</h1>
+    <p>내 실손 세대를 선택하면 도수치료·비급여 주사·MRI 이용 시 실제 돌려받는 금액과 4세대 할증·5세대 관리급여(95% 본인부담) 차이를 즉시 비교합니다.</p>
+  </div>
+
+  <div class="card">
+    <div class="sec-title">1️⃣ 내 실손보험 세대 선택</div>
+    <div class="gen-grid" id="genGrid">
+      <button class="gen-btn" data-g="1"><div class="g-num">1세대</div><div class="g-yr">~2009.09</div></button>
+      <button class="gen-btn" data-g="2"><div class="g-num">2세대</div><div class="g-yr">09.10~17.03</div></button>
+      <button class="gen-btn" data-g="3"><div class="g-num">3세대</div><div class="g-yr">17.04~21.06</div></button>
+      <button class="gen-btn active" data-g="4"><div class="g-num">4세대</div><div class="g-yr">21.07~현재</div></button>
+      <button class="gen-btn" data-g="5"><div class="g-num">5세대</div><div class="g-yr">개편(관리급여)</div></button>
+    </div>
+
+    <div class="sec-title">2️⃣ 연간 예상 비급여 치료비 입력</div>
+    <div class="field">
+      <label>도수·체외충격파·증식치료 (연간) <span id="vManual">120만 원</span></label>
+      <input type="range" id="rManual" min="0" max="500" step="10" value="120">
+    </div>
+    <div class="field">
+      <label>비급여 주사·MRI·기타 비급여 (연간) <span id="vOther">80만 원</span></label>
+      <input type="range" id="rOther" min="0" max="500" step="10" value="80">
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="sec-title">📊 내 실손 시뮬레이션 결과 (<span id="resGenName">4세대 실손</span>)</div>
+    <div class="kpi-grid">
+      <div class="kpi good">
+        <div class="k-lbl">예상 보험금 수령액 (연간)</div>
+        <div class="k-val" id="resIns">140만 원</div>
+      </div>
+      <div class="kpi danger">
+        <div class="k-lbl">내 실제 본인부담금 (연간)</div>
+        <div class="k-val" id="resMe">60만 원</div>
+      </div>
+    </div>
+    <div class="bar-wrap">
+      <div class="bar-track">
+        <div class="bar-ins" id="barIns" style="width:70%"></div>
+        <div class="bar-me" id="barMe" style="width:30%"></div>
+      </div>
+      <div class="bar-leg"><span id="legIns">보험금 보장 70%</span><span id="legMe">본인부담 30%</span></div>
+    </div>
+    <div id="resAlert" class="alert warn"></div>
+
+    <div class="sec-title" style="margin-top:18px">🔍 전 세대 동일 조건 한눈에 비교</div>
+    <table>
+      <thead><tr><th>세대</th><th>도수·비급여 자기부담</th><th>예상 수령액</th><th>내 부담금</th><th>특징/주의점</th></tr></thead>
+      <tbody id="cmpBody"></tbody>
+    </table>
+  </div>
+
+  <div class="cta-box">
+    <div style="font-size:13px;font-weight:800;color:var(--teal-d)">🛡️ 내 실손 전환 유불리 · 미청구 실손 · 중복담보 1:1 점검</div>
+    <div style="font-size:13.5px;color:#334155;margin-top:4px">1~3세대 유지가 유리할지, 4·5세대 전환이 유리할지 <b>실제 갱신보험료와 병력 기준</b>으로 정확히 비교해 드립니다.</div>
+    <div><a class="cta-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfmYKxfsY4gh84IrKONEYRSrLGq1IwTH19H0JmXkZvdZn_0MQ/viewform" target="_blank" rel="noopener">내 실손·보장 무료 1차 진단 신청하기 →</a></div>
+    <div><a class="kakao-btn" href="https://open.kakao.com/o/g1BQ5Y2i" target="_blank" rel="noopener">💬 1:1 카카오 오픈채팅 바로 문의</a></div>
+  </div>
+
+  <div class="footer">
+    삼성화재금융서비스 원주지점장 전정만 · 본 계산기는 2026~2027 실손 표준약관 및 관리급여 개편안을 반영한 참고용 시뮬레이션이며, 실제 지급액은 가입 상품 약관·공제금액·회차 한도에 따라 달라질 수 있습니다. 계약 전 상품설명서와 약관을 반드시 확인하시기 바랍니다.
+  </div>
+</div>
+
+<script>
+const GENS = {
+  1: { name: '1세대 (구실손)', manualRate: 0.0, otherRate: 0.0, label: '0% (전액/일부)', note: '보장 최강·갱신보험료 매우 높음' },
+  2: { name: '2세대 (표준화)', manualRate: 0.15, otherRate: 0.15, label: '10~20%', note: '2013.4 이후 15년 재가입 주기 확인' },
+  3: { name: '3세대 (착한실손)', manualRate: 0.30, otherRate: 0.30, label: '30% (특약 분리)', note: '도수 연 50회/350만 한도' },
+  4: { name: '4세대 실손', manualRate: 0.30, otherRate: 0.30, label: '30% + 비급여 할증', note: '비급여 100만↑ 시 100~300% 할증' },
+  5: { name: '5세대 (관리급여 개편)', manualRate: 0.95, otherRate: 0.50, label: '관리급여 95% / 비중증 50%', note: '도수 관리급여 지정 시 본인부담 95%' }
+};
+let curGen = 4;
+
+function calcGen(g, manual, other) {
+  const cfg = GENS[g];
+  const total = manual + other;
+  if (total <= 0) return { ins: 0, me: 0, pct: 0 };
+  const me = Math.round(manual * cfg.manualRate + other * cfg.otherRate);
+  const ins = Math.max(0, total - me);
+  return { ins, me, pct: Math.round((ins / total) * 100) };
+}
+
+function update() {
+  const manual = Number(document.getElementById('rManual').value);
+  const other = Number(document.getElementById('rOther').value);
+  document.getElementById('vManual').textContent = manual + '만 원';
+  document.getElementById('vOther').textContent = other + '만 원';
+  const total = manual + other;
+  const r = calcGen(curGen, manual, other);
+
+  document.getElementById('resGenName').textContent = GENS[curGen].name;
+  document.getElementById('resIns').textContent = r.ins.toLocaleString() + '만 원';
+  document.getElementById('resMe').textContent = r.me.toLocaleString() + '만 원';
+  document.getElementById('barIns').style.width = r.pct + '%';
+  document.getElementById('barMe').style.width = (100 - r.pct) + '%';
+  document.getElementById('legIns').textContent = '보험금 보장 ' + r.pct + '%';
+  document.getElementById('legMe').textContent = '본인부담 ' + (100 - r.pct) + '%';
+
+  const al = document.getElementById('resAlert');
+  if (curGen === 5 && manual > 0) {
+    al.className = 'alert danger';
+    al.innerHTML = '<b>🚨 관리급여 95% 본인부담 주의!</b> 5세대 개편 기준 도수치료 등이 관리급여로 지정되면 본인부담이 95%까지 올라가 실손으로 돌려받는 금액이 크게 줄어듭니다. 기존 1~4세대 보유자는 해지·전환 전 반드시 전문가 비교가 필요합니다.';
+  } else if (curGen === 4 && total >= 100) {
+    const tier = total >= 300 ? '5단계 (비급여 보험료 +300% 할증)' : total >= 150 ? '4단계 (비급여 보험료 +200% 할증)' : '3단계 (비급여 보험료 +100% 할증)';
+    al.className = 'alert warn';
+    al.innerHTML = `<b>⚠️ 4세대 비급여 할증 구간 진입: ${tier}</b><br>연간 비급여 보험금 수령액이 ${r.ins}만 원 수준이면 차년도 비급여 특약 보험료 할증 대상이 될 수 있습니다. 무할증(1단계 5% 할인) 유지 전략과 비교해 보세요.`;
+  } else if (curGen <= 2) {
+    al.className = 'alert ok';
+    al.innerHTML = '<b>✅ 보장 폭은 최상위지만 갱신보험료 점검 필수!</b> 현재 치료 빈도가 높다면 유지가 유리하지만, 최근 2년간 병원 이용이 적고 월 실손보험료가 5만 원 이상이라면 4세대 전환 시 절감액과 비교해 볼 시점입니다.';
+  } else {
+    al.className = 'alert ok';
+    al.innerHTML = '<b>💡 안정 구간입니다.</b> 현재 비급여 이용 규모에서는 보장 효율이 양호합니다. 다만 15년/5년 재가입 시점과 도수치료 연간 회차 한도를 미리 체크해 두세요.';
+  }
+
+  let rows = '';
+  for (let g = 1; g <= 5; g++) {
+    const x = calcGen(g, manual, other);
+    rows += `<tr class="${g === curGen ? 'hl' : ''}"><td>${g}세대</td><td>${GENS[g].label}</td><td>${x.ins}만</td><td>${x.me}만</td><td style="text-align:left">${GENS[g].note}</td></tr>`;
+  }
+  document.getElementById('cmpBody').innerHTML = rows;
+}
+
+document.querySelectorAll('.gen-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.gen-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    curGen = Number(btn.dataset.g);
+    update();
+  });
+});
+document.getElementById('rManual').addEventListener('input', update);
+document.getElementById('rOther').addEventListener('input', update);
+update();
+</script>
+</body>
+</html>

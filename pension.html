@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2027 국민연금(10%) 반영 노후 부족자금 10초 계산기 | 삼성화재금융서비스 원주지점</title>
+<style>
+  :root{--navy:#0f2942;--teal:#0f766e;--teal-d:#115e59;--soft:#f0fdfa;--red:#dc2626;--bg:#f8fafc;--card:#fff;--line:#e2e8f0;--txt:#0f172a;--sub:#475569}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Malgun Gothic','Apple SD Gothic Neo',sans-serif;background:var(--bg);color:var(--txt);line-height:1.6;padding:18px 14px 48px}
+  .wrap{max-width:680px;margin:0 auto}
+  .hero{background:linear-gradient(135deg,#0f2942 0%,#1d4ed8 120%);color:#fff;padding:28px 24px;border-radius:18px;margin-bottom:18px;box-shadow:0 10px 26px rgba(15,41,66,0.18)}
+  .badge{display:inline-block;background:rgba(255,255,255,0.16);color:#fde047;font-size:12px;font-weight:800;padding:5px 12px;border-radius:999px;margin-bottom:10px}
+  h1{font-size:23px;font-weight:900;line-height:1.32;margin-bottom:8px}
+  .hero p{font-size:13.5px;color:#dbeafe}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 20px;margin-bottom:16px;box-shadow:0 3px 12px rgba(15,23,42,0.04)}
+  .sec-title{font-size:15px;font-weight:800;color:var(--navy);margin-bottom:12px}
+  .seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}
+  .seg button{border:2px solid var(--line);background:#fff;border-radius:12px;padding:12px;cursor:pointer;font-weight:800;font-size:14px;color:var(--navy)}
+  .seg button.active{border-color:var(--teal);background:var(--soft);color:var(--teal-d)}
+  .field{margin-bottom:14px}
+  .field label{display:flex;justify-content:space-between;font-size:13.5px;font-weight:700;color:#334155;margin-bottom:6px}
+  .field label span{color:var(--teal-d);font-weight:900}
+  input[type=range]{width:100%;accent-color:var(--teal);cursor:pointer}
+  .kpi-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px}
+  .kpi{background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:14px}
+  .kpi .k-lbl{font-size:12px;color:var(--sub);font-weight:700}
+  .kpi .k-val{font-size:22px;font-weight:900;color:var(--navy);margin-top:4px}
+  .kpi.danger .k-val{color:var(--red)}
+  .kpi.good .k-val{color:var(--teal)}
+  table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:10px}
+  th,td{border:1px solid var(--line);padding:8px 6px;text-align:center}
+  th{background:#f1f5f9;color:var(--navy);font-weight:800}
+  .tip{background:#eff6ff;border:1px solid #bfdbfe;border-radius:12px;padding:14px 16px;font-size:13px;color:#1e3a8a;margin-top:14px;line-height:1.68}
+  .fact{background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:12px 14px;font-size:12.5px;color:#92400e;margin-bottom:14px}
+  .cta-box{background:var(--soft);border:2px solid #99f6e4;border-radius:16px;padding:22px 18px;text-align:center;margin-top:18px}
+  .cta-btn{display:inline-block;background:linear-gradient(135deg,var(--teal),var(--teal-d));color:#fff;text-decoration:none;font-weight:900;font-size:15.5px;padding:14px 26px;border-radius:999px;box-shadow:0 8px 18px rgba(15,118,110,0.28);margin-top:10px}
+  .kakao-btn{display:inline-block;background:#fee500;color:#191919;text-decoration:none;font-weight:800;font-size:13.5px;padding:10px 20px;border-radius:999px;margin-top:10px}
+  .footer{font-size:11.5px;color:#64748b;margin-top:18px;line-height:1.65;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <div class="badge">삼성화재금융서비스 원주지점 · 2027 국민연금 보험료율 10% 반영</div>
+    <h1>2027 국민연금 기준<br>노후 부족자금 10초 계산기</h1>
+    <p>국민연금공단 적정 노후생활비(1인 192만 / 부부 297만) 기준으로 65~90세(25년) 총 부족자금과 납입기간별 월 준비액을 바로 계산합니다.</p>
+  </div>
+
+  <div class="fact">
+    📢 <b>2027년 국민연금 확정 변동</b>: 2027년 1월부터 보험료율이 9.5% → <b>10%</b>로 인상되며(2033년 13%까지 매년 0.5%p 인상), 국민연금만으로는 적정 노후생활비의 약 40~55%만 충당됩니다.
+  </div>
+
+  <div class="card">
+    <div class="sec-title">1️⃣ 가구 기준 선택 (국민연금공단 적정 노후생활비)</div>
+    <div class="seg">
+      <button id="bSingle" class="active" onclick="setMode(192, this)">1인 가구 (월 192만 원)</button>
+      <button id="bCouple" onclick="setMode(297, this)">부부 가구 (월 297만 원)</button>
+    </div>
+
+    <div class="field">
+      <label>예상 국민연금 월 수령액 (0 입력 시 표준 3구간 비교) <span id="vNp">80만 원</span></label>
+      <input type="range" id="rNp" min="0" max="220" step="10" value="80">
+    </div>
+    <div class="field">
+      <label>현재 나이 (65세 은퇴 기준 잔여 준비기간 계산) <span id="vAge">45세 (잔여 20년)</span></label>
+      <input type="range" id="rAge" min="25" max="60" step="1" value="45">
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="sec-title">📊 65세~90세 (25년) 노후 부족자금 진단</div>
+    <div class="kpi-grid">
+      <div class="kpi danger">
+        <div class="k-lbl">매월 부족한 노후생활비</div>
+        <div class="k-val" id="resGap">112만 원/월</div>
+      </div>
+      <div class="kpi">
+        <div class="k-lbl">25년간 총 필요 노후자금</div>
+        <div class="k-val" id="resTotal">3.36억 원</div>
+      </div>
+    </div>
+
+    <div class="sec-title" style="margin-top:14px">📅 납입기간별 월 예상 준비금액 (연 3.5% 복리 가정)</div>
+    <table>
+      <thead><tr><th>납입기간</th><th>8년납</th><th>10년납</th><th>15년납</th><th>20년납</th></tr></thead>
+      <tbody><tr id="payRow"></tr></tbody>
+    </table>
+
+    <div id="stdBox" style="margin-top:14px">
+      <div class="sec-title">🔍 국민연금 예상액 미입력/비교용 표준 3구간</div>
+      <table>
+        <thead><tr><th>국민연금 월 수령액</th><th>월 부족액</th><th>65~90세(25년) 총 부족자금</th></tr></thead>
+        <tbody id="stdBody"></tbody>
+      </table>
+    </div>
+
+    <div class="tip">
+      <b>💡 연금 상품만 따로 가입하기 부담스러울 때의 실전 해법</b><br>
+      ① <b>연금전환형 보장성(종신/3대질병)</b> 활용: 건강할 때는 은퇴 후 노후 연금으로 전환하고, 중대질병 발병 시에는 치료자금으로 리스크와 노후를 동시에 보완할 수 있습니다.<br>
+      ② <b>8년납·10년납 단기납</b> 후 거치 기간을 두어 65세 개시 시 환급률과 연금 재원을 키우는 전략도 검토 가능합니다. *(단, 연금전환 시 사망보장 소멸 및 중도해지 환급률 유의)*
+    </div>
+  </div>
+
+  <div class="cta-box">
+    <div style="font-size:13px;font-weight:800;color:var(--teal-d)">🛡️ 내 국민연금·퇴직연금(IRP)·보유보험 합산 맞춤 노후 설계</div>
+    <div style="font-size:13.5px;color:#334155;margin-top:4px">내 보험 증권과 국민연금 예상액을 기준으로 <b>부족한 연금과 중복 보험료를 한 번에 정리</b>해 드립니다.</div>
+    <div><a class="cta-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfmYKxfsY4gh84IrKONEYRSrLGq1IwTH19H0JmXkZvdZn_0MQ/viewform" target="_blank" rel="noopener">내 연금·보험 무료 1차 진단 신청하기 →</a></div>
+    <div><a class="kakao-btn" href="https://open.kakao.com/o/g1BQ5Y2i" target="_blank" rel="noopener">💬 1:1 카카오 오픈채팅 바로 문의</a></div>
+  </div>
+
+  <div class="footer">
+    삼성화재금융서비스 원주지점장 전정만 · 본 계산기는 국민연금공단 적정 노후생활비 기준의 참고용 시뮬레이션이며, 실제 연금 수령액은 물가·공시이율·세법 및 상품 약관에 따라 달라질 수 있습니다.
+  </div>
+</div>
+
+<script>
+let targetNeed = 192;
+function setMode(val, el) {
+  targetNeed = val;
+  document.querySelectorAll('.seg button').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+  update();
+}
+function monthlySaveFor(targetManwon, payYears, deferYears) {
+  if (targetManwon <= 0) return 0;
+  const r = 0.035 / 12;
+  const n = payYears * 12;
+  const grow = Math.pow(1 + 0.035, Math.max(0, deferYears));
+  const needAtPayEnd = targetManwon / grow;
+  const fvFactor = (Math.pow(1 + r, n) - 1) / r;
+  return Math.round(needAtPayEnd / fvFactor);
+}
+function update() {
+  const np = Number(document.getElementById('rNp').value);
+  const age = Number(document.getElementById('rAge').value);
+  const rem = Math.max(1, 65 - age);
+  document.getElementById('vNp').textContent = np === 0 ? '미입력 (표준 3구간 적용)' : np + '만 원';
+  document.getElementById('vAge').textContent = `${age}세 (65세까지 ${rem}년)`;
+
+  const effNp = np === 0 ? 80 : np;
+  const gap = Math.max(0, targetNeed - effNp);
+  const totalMan = gap * 12 * 25;
+  document.getElementById('resGap').textContent = gap.toLocaleString() + '만 원/월';
+  document.getElementById('resTotal').textContent = (totalMan / 10000).toFixed(2) + '억 원';
+
+  const periods = [8, 10, 15, 20];
+  let cells = '<td><b>월 준비액</b></td>';
+  for (const py of periods) {
+    const defY = Math.max(0, rem - py);
+    const m = monthlySaveFor(totalMan, py, defY);
+    cells += `<td><b>${m.toLocaleString()}만</b><div style="font-size:10.5px;color:#64748b">거치 ${defY}년</div></td>`;
+  }
+  document.getElementById('payRow').innerHTML = cells;
+
+  let stdHtml = '';
+  for (const s of [50, 80, 110]) {
+    const g = Math.max(0, targetNeed - s);
+    const tot = ((g * 12 * 25) / 10000).toFixed(2);
+    stdHtml += `<tr><td>월 ${s}만 원</td><td><b>월 ${g}만 원</b></td><td><b>${tot}억 원</b></td></tr>`;
+  }
+  document.getElementById('stdBody').innerHTML = stdHtml;
+}
+document.getElementById('rNp').addEventListener('input', update);
+document.getElementById('rAge').addEventListener('input', update);
+update();
+</script>
+</body>
+</html>
